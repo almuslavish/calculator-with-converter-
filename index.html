@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Tool: Calculator & Converter</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="app.css">
+    
+</head>
+<body>
+
+    <div class="app-container">
+        <div class="tab-box">
+            <button id="calc-tab" class="tab-btn active" onclick="switchMode('calc')">Calculator</button>
+            <button id="conv-tab" class="tab-btn" onclick="switchMode('conv')">Converter</button>
+        </div>
+
+        <div id="calculator-view" class="tool-view">
+            <input type="text" id="calc-screen" readonly value="0">
+            
+            <div class="grid-buttons">
+                <button class="btn ctrl-btn" onclick="clearCalc()">C</button>
+                <button class="btn ctrl-btn" onclick="backspaceCalc()">⌫</button>
+                <button class="btn op-btn" onclick="pressOp('%')">%</button>
+                <button class="btn op-btn" onclick="pressOp('/')">÷</button>
+
+                <button class="btn" onclick="pressNum('7')">7</button>
+                <button class="btn" onclick="pressNum('8')">8</button>
+                <button class="btn" onclick="pressNum('9')">9</button>
+                <button class="btn op-btn" onclick="pressOp('*')">×</button>
+
+                <button class="btn" onclick="pressNum('4')">4</button>
+                <button class="btn" onclick="pressNum('5')">5</button>
+                <button class="btn" onclick="pressNum('6')">6</button>
+                <button class="btn op-btn" onclick="pressOp('-')">-</button>
+
+                <button class="btn" onclick="pressNum('1')">1</button>
+                <button class="btn" onclick="pressNum('2')">2</button>
+                <button class="btn" onclick="pressNum('3')">3</button>
+                <button class="btn op-btn" onclick="pressOp('+')">+</button>
+
+                <button class="btn double-width" onclick="pressNum('0')">0</button>
+                <button class="btn" onclick="pressNum('.')">.</button>
+                <button class="btn equal-btn" onclick="calculateResult()">=</button>
+            </div>
+        </div>
+
+        <div id="converter-view" class="tool-view hidden">
+            <div class="form-group">
+                <label for="converter-type">Convert Type:</label>
+                <select id="converter-type" onchange="updateConverterUnits()">
+                    <option value="length">Length (Meters ⇄ Feet)</option>
+                    <option value="weight">Weight (Kilograms ⇄ Pounds)</option>
+                    <option value="temp">Temperature (Celsius ⇄ Fahrenheit)</option>
+                </select>
+            </div>
+
+            <div class="converter-box">
+                <div class="unit-column">
+                    <input type="number" id="from-value" value="1" oninput="runConversion()">
+                    <span id="from-unit-label" class="unit-tag">Meters</span>
+                </div>
+
+                <div class="swap-icon">⇄</div>
+
+                <div class="unit-column">
+                    <input type="number" id="to-value" readonly>
+                    <span id="to-unit-label" class="unit-tag">Feet</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

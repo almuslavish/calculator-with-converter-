@@ -1,0 +1,186 @@
+/* Core Layout Style Reset */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+}
+
+.app-container {
+    background-color: #1e1e24;
+    width: 100%;
+    max-width: 360px;
+    border-radius: 1.5rem;
+    padding: 1.5rem;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+}
+
+/* Dynamic Tab Switching Design */
+.tab-box {
+    display: flex;
+    background-color: #2a2a35;
+    border-radius: 0.75rem;
+    padding: 0.25rem;
+    margin-bottom: 1.5rem;
+}
+
+.tab-btn {
+    flex: 1;
+    background: none;
+    border: none;
+    color: #a0a0b0;
+    font-size: 1rem;
+    font-weight: 700;
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.tab-btn.active {
+    background-color: #4f46e5;
+    color: #ffffff;
+}
+
+.tool-view {
+    display: flex;
+    flex-direction: column;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Calculator Grid Elements */
+#calc-screen {
+    width: 100%;
+    background-color: #0f0f12;
+    color: #ffffff;
+    border: none;
+    border-radius: 0.75rem;
+    padding: 1rem;
+    font-size: 2rem;
+    text-align: right;
+    margin-bottom: 1.25rem;
+    outline: none;
+}
+
+.grid-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.75rem;
+}
+
+.btn {
+    background-color: #2a2a35;
+    color: #ffffff;
+    border: none;
+    border-radius: 0.75rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    padding: 1rem 0;
+    cursor: pointer;
+    transition: background-color 0.1s ease, transform 0.05s ease;
+}
+
+.btn:active {
+    transform: scale(0.95);
+}
+
+.btn:hover {
+    background-color: #373747;
+}
+
+.double-width {
+    grid-column: span 2;
+}
+
+.ctrl-btn {
+    background-color: #ef4444;
+}
+.ctrl-btn:hover {
+    background-color: #dc2626;
+}
+
+.op-btn {
+    background-color: #f59e0b;
+}
+.op-btn:hover {
+    background-color: #d97706;
+}
+
+.equal-btn {
+    background-color: #10b981;
+}
+.equal-btn:hover {
+    background-color: #059669;
+}
+
+/* Converter Element Styling Layout */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    color: #ffffff;
+}
+
+#converter-type {
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    background-color: #2a2a35;
+    color: #ffffff;
+    border: 1px solid #3d3d4e;
+    outline: none;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.converter-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.unit-column {
+    width: 100%;
+    position: relative;
+}
+
+.unit-column input {
+    width: 100%;
+    background-color: #0f0f12;
+    color: #ffffff;
+    border: none;
+    border-radius: 0.75rem;
+    padding: 1rem;
+    padding-right: 5rem;
+    font-size: 1.5rem;
+    outline: none;
+}
+
+.unit-tag {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #a0a0b0;
+    font-weight: 700;
+    font-size: 0.875rem;
+}
+
+.swap-icon {
+    color: #4f46e5;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
